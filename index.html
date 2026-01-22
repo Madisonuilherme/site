@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATIVA GAMES | Premium Tech & Electronic Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --deep-obsidian: #050505;
+            --electric-gray: #2d2d2d;
+            --glass-white: rgba(255, 255, 255, 0.08);
+            --pure-white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Rajdhani', sans-serif; background-color: var(--deep-obsidian); color: var(--pure-white); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; letter-spacing: 2px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 25px; }
+        
+        /* 1. HERO SCREEN (DIGITAL FRONTIER) */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            align-items: center; 
+            background: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.7)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+            border-bottom: 3px solid var(--neon-green);
+        }
+        .hero-inner { max-width: 850px; }
+        .hero h1 { font-size: clamp(3rem, 8vw, 5.5rem); color: var(--pure-white); margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.3)); }
+        .hero p { font-size: 1.5rem; font-weight: 300; color: var(--neon-green); letter-spacing: 3px; text-transform: uppercase; }
+
+        /* SECTION UTILS */
+        section { padding: 120px 0; }
+        .tagline { color: var(--neon-green); font-weight: 700; font-size: 0.9rem; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .section-title { font-size: 2.8rem; margin-bottom: 50px; }
+
+        /* 2. ABOUT US (THE CORE ENGINE) */
+        .about-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+        .about-text p { font-size: 1.25rem; color: #cccccc; margin-bottom: 25px; font-weight: 300; }
+
+        /* 3. SERVICES (RENTAL PROTOCOLS) */
+        .services { background: rgba(57, 255, 20, 0.02); }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { padding: 50px; background: var(--glass-white); border: 1px solid rgba(57, 255, 20, 0.1); transition: var(--transition); border-radius: 4px; }
+        .service-card:hover { border-color: var(--neon-green); background: rgba(57, 255, 20, 0.05); transform: translateY(-12px); box-shadow: 0 15px 30px rgba(57, 255, 20, 0.1); }
+        .service-card h3 { margin-bottom: 20px; font-size: 1.6rem; color: var(--neon-green); }
+        .service-card p { font-size: 1.1rem; color: #bbbbbb; }
+
+        /* 4. THE ATIVA ADVANTAGE (TECH SUPERIORITY) */
+        .edge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .edge-item h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--pure-white); }
+        .edge-item p { font-size: 1rem; color: #999999; }
+
+        /* 5. LOGISTICS FLOW (RENTAL PROCESS) */
+        .process { background: #000; }
+        .process-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px; text-align: center; }
+        .step { position: relative; }
+        .step-num { font-size: 5.5rem; font-family: 'Orbitron'; color: rgba(57, 255, 20, 0.05); position: absolute; top: -50px; left: 50%; transform: translateX(-50%); }
+        .step h3 { margin-bottom: 15px; position: relative; z-index: 1; }
+        .step p { opacity: 0.7; font-weight: 300; font-size: 1rem; }
+
+        /* 6. ENGAGEMENT (CONTACT PROTOCOL) */
+        .contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 100px; }
+        .form-group { margin-bottom: 30px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.8rem; margin-bottom: 10px; color: var(--neon-green); text-transform: uppercase; letter-spacing: 2px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 18px; background: var(--electric-gray); border: 1px solid #444; color: white; font-family: inherit; transition: var(--transition); }
+        .form-group input:focus { border-color: var(--neon-green); outline: none; }
+        .submit-btn { padding: 20px 50px; background: var(--neon-green); color: var(--deep-obsidian); border: none; font-family: 'Orbitron'; font-weight: 700; cursor: pointer; transition: var(--transition); width: 100%; letter-spacing: 2px; }
+        .submit-btn:hover { background: var(--pure-white); box-shadow: 0 0 20px var(--neon-green); }
+
+        /* 7. CONTACTS / FOOTER */
+        footer { padding: 100px 0 50px; background: #080808; border-top: 1px solid #1a1a1a; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; }
+        .footer-brand h2 { color: var(--neon-green); font-size: 2.5rem; margin-bottom: 15px; }
+        .footer-info p { margin-bottom: 12px; font-size: 1.1rem; color: #888; }
+        .footer-info strong { color: var(--pure-white); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; display: block; margin-bottom: 5px; }
+        .copyright { margin-top: 80px; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 40px; color: #555; letter-spacing: 1px; }
+
+        @media (max-width: 992px) {
+            .about-wrap, .process-steps, .edge-grid, .contact-wrap, .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <h1>Next-Gen Tech Access</h1>
+                <p>Ativa Games: Empowering Brazil's Digital Infrastructure</p>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div class="about-wrap">
+                <div class="about-text">
+                    <span class="tagline">Digital Identity</span>
+                    <h2 class="section-title">The Standard in Tech Rental</h2>
+                    <p>Operating as ATIVA GAMES in the heart of Cornélio Procópio, Paraná, ATIVA GAMES LTDA is a specialized leader in the Consumer Goods Rental and Leasing sector. Under the technical direction of Key Principal Madison Luis Da Silva Guilherme, we redefine how technology is utilized.</p>
+                    <p>We provide high-end electronic equipment rentals, excluding computers, ensuring that the latest entertainment and multimedia hardware is accessible for specialized projects and events.</p>
+                    <p>Our presence in the Paraná region serves as a technological bridge, providing critical hardware infrastructure for the Real Estate, Rental, and Leasing industry.</p>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000" alt="Cyber Tech" style="width:100%; border: 1px solid var(--neon-green); box-shadow: 0 0 30px rgba(57, 255, 20, 0.2);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <span class="tagline">Operational Scope</span>
+            <h2 class="section-title">Electronic Asset Solutions</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Electronic Equipment Rental</h3>
+                    <p>Comprehensive rental solutions for specialized electronic hardware, excluding standard computers. We manage a high-performance inventory designed for multimedia intensity and industrial reliability.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Consumer Goods Leasing</h3>
+                    <p>Flexible leasing frameworks within the Real Estate and Rental and Leasing sector. We provide businesses with the assets they need to maintain competitive technological parity without heavy capital expenditure.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Technical Asset Support</h3>
+                    <p>Our administrative and support services ensure that every leased asset performs at peak efficiency. We provide the technical backbone for complex rental deployments across the Paraná region.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <span class="tagline">The Ativa Edge</span>
+            <h2 class="section-title">Why Professionals Choose Us</h2>
+            <div class="edge-grid">
+                <div class="edge-item">
+                    <h3>Regional Logistics Hub</h3>
+                    <p>Strategically headquartered in Cornélio Procópio, Paraná, we offer rapid deployment of electronic assets to the broader Brazilian market.</p>
+                </div>
+                <div class="edge-item">
+                    <h3>Specialized Inventory</h3>
+                    <p>By focusing specifically on electronic equipment rentals (excluding computers), we maintain a hyper-specialized and deeply understood tech stack.</p>
+                </div>
+                <div class="edge-item">
+                    <h3>Leadership Excellence</h3>
+                    <p>Managed by Key Principal Madison Luis Da Silva Guilherme, our operations are built on specialized industry knowledge and operational integrity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <span class="tagline">Rental Cycle</span>
+            <h2 class="section-title">Seamless Deployment</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <span class="step-num">01</span>
+                    <h3>Inventory Sync</h3>
+                    <p>We analyze your technical requirements to select the optimal electronic hardware from our specialized rental fleet.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">02</span>
+                    <h3>Rapid Activation</h3>
+                    <p>Assets are dispatched from our Paraná hub, arriving configured and ready for immediate operational integration.</p>
+                </div>
+                <div class="step">
+                    <span class="step-num">03</span>
+                    <h3>Full-Cycle Support</h3>
+                    <p>Enjoy continuous technical support throughout the leasing duration, ensuring zero downtime for your critical projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="contact-wrap">
+                <div>
+                    <span class="tagline">Initialize</span>
+                    <h2 class="section-title">Ready to Power Up?</h2>
+                    <p>Contact our Cornélio Procópio office to discuss your electronic equipment rental needs and receive a specialized quote for your project infrastructure.</p>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>OPERATOR NAME</label>
+                            <input type="text" placeholder="Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label>SECURE EMAIL</label>
+                            <input type="email" placeholder="info@ativagames.pro">
+                        </div>
+                        <div class="form-group">
+                            <label>TECH REQUIREMENTS</label>
+                            <textarea rows="4" placeholder="Describe the electronic assets and duration required..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Execute Link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>ATIVA GAMES LTDA</h2>
+                    <p>Specialized Electronic Rental Protocols</p>
+                </div>
+                <div class="footer-info">
+                    <p><strong>Regional HQ:</strong> CORNELIO PROCOPIO, PARANA, Brazil</p>
+                    <p><strong>Primary Inquiries:</strong> info@ativagames.pro</p>
+                    <p><strong>Technical Support:</strong> info@ativagames.pro</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 ATIVA GAMES LTDA. All Rights Reserved. Principal: Madison Luis Da Silva Guilherme.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
